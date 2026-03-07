@@ -1,10 +1,5 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import dotenv from 'dotenv';
-
-dotenv.config();
-
-const BACKEND_URL = process.env.VITE_API_URL || 'http://localhost:3000';
 
 export default defineConfig({
   plugins: [react()],
@@ -12,11 +7,11 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/identify': {
-        target: BACKEND_URL,
+        target: 'http://localhost:3000',
         changeOrigin: true,
       },
       '/health': {
-        target: BACKEND_URL,
+        target: 'http://localhost:3000',
         changeOrigin: true,
       },
     },
