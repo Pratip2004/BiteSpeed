@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useIdentify } from './hooks/useIdentify';
 import { HistoryEntry, ConsolidatedContact } from './types';
-
+import { api } from './services/api';
 function generateId() {
   return Math.random().toString(36).slice(2, 9);
 }
@@ -99,8 +99,8 @@ export default function App() {
   useEffect(() => {
     async function checkServer() {
       try {
-        const res = await fetch('/health');
-        setServerStatus(res.ok ? 'online' : 'offline');
+        const res = await api.get('/health');
+        setServerStatus(res.status === 200 ? 'online' : 'offline');
       } catch {
         setServerStatus('offline');
       }
